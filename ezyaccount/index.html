@@ -22,7 +22,7 @@
 
     /* ── LOGIN SCREEN ── */
     #loginScreen {
-      display: flex;
+      display: none;
       flex-direction: column;
       align-items: center;
       width: 100%;
@@ -175,7 +175,7 @@
 
     /* ── LOADING ── */
     #loadingScreen {
-      display: none;
+      display: flex;
       flex-direction: column;
       align-items: center;
       gap: 12px;
@@ -440,7 +440,7 @@ function createAtomLogo(opts){
   </div>
 </div>
 
-<div class="footer">EzyAccount · v3.16-1630/1503</div>
+<div class="footer">EzyAccount · v3.17-1630/1503</div>
 
 <script>
 const COMPANIES = [
@@ -546,7 +546,9 @@ function silentRenew(){
   try{ tokenClient.requestAccessToken({prompt:''}); }  // '' = no popup while a Google session exists
   catch(e){ _renewInFlight=false; onRenewFail(); }
 }
-function onRenewFail(){ const l=document.getElementById('loginLoading'); if(l) l.style.display='none'; }
+function onRenewFail(){ const l=document.getElementById('loginLoading'); if(l) l.style.display='none'; if(_authPhase==='entering') showScreen('loginScreen'); }
+// Safety: never trap the user on the loader -- if GIS/auth hasn't resolved after 8s, show login.
+document.addEventListener('DOMContentLoaded',function(){ setTimeout(function(){ var ls=document.getElementById('loadingScreen'); if(ls && getComputedStyle(ls).display!=='none' && _authPhase!=='active') showScreen('loginScreen'); }, 8000); });
 
 async function handleTokenResponse(resp){
   _renewInFlight=false;
@@ -596,7 +598,7 @@ async function fetchUser(){
 function autoLogin(){
   if(emailLandingAutoLogin()) return;   // returning email staff → straight to their assigned pages
   const user=lsGet('ezy_user',null);
-  if(!user)return;
+  if(!user){ showScreen('loginScreen'); return; }
   // Check localStorage (kekal)
   const token1=lsGet('ezy_landing_token',null);
   const expiry1=lsGet('ezy_landing_expiry',0);
