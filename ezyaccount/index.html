@@ -5,6 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>EzyAccount</title>
   <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+  <script>
+  // SSO dari EzyStaff (ezy.la/staff): token dalam #sso=... disimpan sebagai sesi email
+  // (sama seperti login email biasa), kemudian dibuang dari URL.
+  (function(){try{var m=location.hash.match(/[#&]sso=([^&]+)/);if(m){localStorage.setItem('ezy_email_jwt',decodeURIComponent(m[1]));history.replaceState(null,'',location.pathname+location.search);}}catch(e){}})();
+  </script>
   <script>window._gisLoaded=false;window.onGISLoaded=function(){window._gisLoaded=true;if(typeof _doGISInit==='function')_doGISInit();}</script>
   <script src="https://accounts.google.com/gsi/client" async defer onload="window.onGISLoaded()"></script>
   <style>
