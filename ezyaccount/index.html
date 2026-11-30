@@ -233,8 +233,48 @@
     .atom-slot{ margin:2px 0 14px; line-height:0; }
     .atom-slot-sm{ margin:0 0 4px; line-height:0; }
   </style>
+  <!-- Tema gelap "C · Data Pulse" (sama dengan portal ezy.la/staff). Hanya warna & animasi; tiada logik diubah. -->
+  <style id="theme-data-pulse">
+    body{background:#07080C;color:#EEF0F5;overflow-x:hidden}
+    @keyframes pp-up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+    @keyframes pp-float{0%,100%{transform:translateY(0);opacity:.35}50%{transform:translateY(-26px);opacity:1}}
+    .ezy-dot{position:fixed;border-radius:50%;background:#FF9A3C;box-shadow:0 0 14px 4px rgba(255,154,60,.7);animation:pp-float 4s ease-in-out infinite;pointer-events:none;z-index:0}
+    #loginScreen,#companyScreen,#loadingScreen,.footer{position:relative;z-index:1}
+    #loginScreen>*,.user-bar,.company-head,#companyGrid>*{animation:pp-up .7s ease-out both}
+    #loginScreen>*:nth-child(2){animation-delay:.1s}#loginScreen>*:nth-child(3){animation-delay:.2s}#loginScreen>*:nth-child(4){animation-delay:.3s}#loginScreen>*:nth-child(5){animation-delay:.4s}#loginScreen>*:nth-child(n+6){animation-delay:.5s}
+    .company-head{animation-delay:.1s}#companyGrid>*:nth-child(1){animation-delay:.2s}#companyGrid>*:nth-child(2){animation-delay:.28s}#companyGrid>*:nth-child(3){animation-delay:.36s}#companyGrid>*:nth-child(4){animation-delay:.44s}#companyGrid>*:nth-child(5){animation-delay:.52s}#companyGrid>*:nth-child(6){animation-delay:.6s}#companyGrid>*:nth-child(n+7){animation-delay:.68s}
+    .login-brand{color:#FF9A3C;letter-spacing:.01em}.login-brand span{color:#EEF0F5}
+    .login-title{color:#A7ADBB}
+    .btn-google{background:#10131B;border:1px solid #2A3042;color:#EEF0F5;box-shadow:none}
+    .btn-google:hover{border-color:#FF9A3C;box-shadow:0 8px 28px rgba(255,154,60,.25)}
+    .kekal-row{color:#A7ADBB}.kekal-row input{accent-color:#FF9A3C}
+    .login-loading,#loadingScreen{color:#FFB15C}
+    #loginScreen div[style*="border-top"]{border-top-color:#232838!important}
+    #emailLoginToggle,#emailLoginForm a{color:#FFB15C!important}
+    #emailLoginForm div{color:#A7ADBB!important}
+    #elEmail,#elPass{background:#0B0D13!important;border:1px solid #2A3042!important;color:#EEF0F5!important;border-radius:14px!important;height:48px}
+    #elEmail:focus,#elPass:focus{outline:none;border-color:#FF9A3C!important;box-shadow:0 0 0 3px rgba(255,154,60,.18)}
+    #elBtn{background:#FF9A3C!important;color:#140A00!important;border-radius:14px!important;height:50px;box-shadow:0 8px 28px rgba(255,154,60,.35)}
+    .user-bar{background:#10131B;border:1px solid #232838;box-shadow:none}
+    .user-bar-name{color:#EEF0F5}.user-bar-email{color:#A7ADBB}
+    .user-avatar-fallback{background:#FF9A3C;color:#140A00}
+    .btn-logout{color:#FFA3A3;border-color:#5A2E33}.btn-logout:hover{background:rgba(255,92,92,.12)}
+    .company-head p{color:#A7ADBB;letter-spacing:.12em;text-transform:uppercase;font-size:12px}
+    .card{background:#10131B;border:1px solid #232838!important;box-shadow:none;border-radius:20px;transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
+    .card:hover{transform:translateY(-4px);border-color:#FF9A3C!important;box-shadow:0 10px 30px rgba(255,154,60,.18)}
+    .card .name{color:#EEF0F5}.card .sub{color:#A7ADBB}
+    .card-logo-wrap{border-radius:14px}
+    .spinner{border-color:#232838;border-top-color:#FF9A3C}
+    .footer{color:#4E5465}
+    @media (prefers-reduced-motion: reduce){.ezy-dot,#loginScreen>*,.user-bar,.company-head,#companyGrid>*{animation:none}}
+  </style>
 </head>
 <body>
+<span class="ezy-dot" aria-hidden="true" style="width:6px;height:6px;top:10%;left:10%"></span>
+<span class="ezy-dot" aria-hidden="true" style="width:10px;height:10px;top:20%;right:12%;animation-delay:1s"></span>
+<span class="ezy-dot" aria-hidden="true" style="width:5px;height:5px;top:45%;left:82%;animation-delay:2s"></span>
+<span class="ezy-dot" aria-hidden="true" style="width:8px;height:8px;bottom:14%;left:14%;animation-delay:.5s"></span>
+<span class="ezy-dot" aria-hidden="true" style="width:4px;height:4px;bottom:24%;right:20%;animation-delay:2.6s"></span>
 
 <script>
 /* ============================================================
@@ -523,7 +563,7 @@ if(window._gisLoaded) _doGISInit();
 (function(){
   var holder = document.querySelector('#loginScreen .main-logo');
   var LOGO = holder ? holder.getAttribute('src') : '';
-  var TONE = 'light';
+  var TONE = 'dark';   // tema gelap Data Pulse
   var a = document.getElementById('loginAtom'); if (a && !a.childNodes.length) a.appendChild(createAtomLogo({ size:200, tone:TONE, logoSrc:LOGO }));
   var b = document.getElementById('loadAtom');  if (b && !b.childNodes.length) b.appendChild(createAtomLogo({ size:150, tone:TONE, logoSrc:LOGO }));
 })();
